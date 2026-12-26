@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #ffffff;
+  --tint: #eef4f5;
+  --foreground: #14232b;
+  --muted-foreground: #4b5d66;
+  --primary: #0b5c6b;
+  --primary-hover: #084650;
+  --primary-foreground: #ffffff;
+  --accent: #0b5c6b;
+  --danger: #a4262c;
+  --border: #d3dee1;
+  --control-border: #70848c;
+  --focus: #0b5c6b;
+  /* The one solid block on the home page. It always carries white text. */
+  --solid: #0b5c6b;
+
+  --font-body: var(--font-instrument), system-ui, sans-serif;
+  --radius: 6px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101c21;
+  --surface: #17272d;
+  --tint: #18292f;
+  --foreground: #eef4f5;
+  --muted-foreground: #adc0c7;
+  --primary: #7fcad7;
+  --primary-hover: #a3dbe4;
+  --primary-foreground: #101c21;
+  --accent: #7fcad7;
+  --danger: #ffa8a3;
+  --border: #30454d;
+  --control-border: #78909a;
+  --focus: #7fcad7;
+  --solid: #0b4e5b;
+}
