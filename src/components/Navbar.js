@@ -17,7 +17,7 @@ function Navbar({ setLang, lang, t }) {
         <button
           className="hamburger"
           type="button"
-          aria-label="Menüyü aç/kapat"
+          aria-label={t.ariaMenu}
           onClick={() => setIsOpen((v) => !v)}
         >
           ☰
@@ -44,7 +44,7 @@ function Navbar({ setLang, lang, t }) {
           </NavLink>
         </nav>
 
-        <div className="language-buttons" aria-label="Dil seçimi">
+        <div className="language-buttons" aria-label={t.ariaLanguage}>
           <button
             className={lang === "tr" ? "lang-btn active" : "lang-btn"}
             onClick={() => setLang("tr")}

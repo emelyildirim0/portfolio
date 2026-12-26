@@ -64,7 +64,12 @@ const en = {
     },
   ],
 
+  projectsLead:
+    "Examples of my work in enterprise applications, processes, and reporting.",
+
   blogTitle: "Writing",
+  blogLead:
+    "Notes on Oracle PL/SQL, enterprise processes, databases, and the web.",
   readMore: "Read more",
   backToPosts: "Back to all posts",
   minutes: "min",
@@ -78,9 +83,23 @@ const en = {
   projectOutcome: "Outcome",
   projectLearnings: "Learnings",
 
+  notFoundTitle: "Not found",
+  postNotFound: "This post does not exist.",
+  projectNotFound: "This project does not exist.",
+
+  ariaMenu: "Toggle menu",
+  ariaLanguage: "Language",
+  ariaProjectFilters: "Project filters",
+
   aboutTitle: "About",
   aboutText:
     "I’m a software engineer with experience in enterprise software projects. I care about end-to-end ownership, database-first thinking, and improving business processes with reliable, maintainable solutions.",
+  aboutText2:
+    "In enterprise applications, I especially enjoy handling analysis, database design, package/procedure development, reporting, and user training together.",
+  aboutFocusLabel: "Focus",
+  tagProcess: "Process Management",
+  tagDocs: "Documentation",
+  tagRules: "Business Rules",
 
   contactTitle: "Contact",
   contactLead:
@@ -88,11 +107,12 @@ const en = {
   contactEmailLabel: "Email",
   contactLinksLabel: "Links",
   contactAction: "Send email",
-  contactNote:
-    "Note: The form uses EmailJS. Keys are stored in `.env.local` so nothing sensitive is committed.",
   contactFormTitle: "Contact form",
-  contactFormEnvHint:
-    "EmailJS keys are missing. Create a `.env.local` file to enable the form.",
+  contactFormUnavailable:
+    "The form is currently unavailable. Please reach out by email.",
+  contactMailSubject: "Collaboration / Contact",
+  contactMailBody:
+    "Hi Emel,\n\nA little about me and what I need:\n- \n\nThanks.",
   formName: "Full name",
   formNamePh: "Your name",
   formEmail: "Email",

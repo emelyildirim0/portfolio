@@ -13,9 +13,7 @@ function AboutPage({ t }) {
           <article className="prose">
             <p>{t.aboutText}</p>
             <p className="muted">
-              Özellikle kurumsal uygulamalarda; analiz, veri tabanı tasarımı,
-              paket/prosedür geliştirme, raporlama ve kullanıcı eğitimi gibi
-              süreçleri birlikte ele almayı seviyorum.
+              {t.aboutText2}
             </p>
           </article>
 
@@ -33,13 +31,13 @@ function AboutPage({ t }) {
               </div>
             </div>
             <div className="about-card">
-              <div className="about-kicker">Odak</div>
+              <div className="about-kicker">{t.aboutFocusLabel}</div>
               <div className="about-list">
                 <span className="tag">CRM</span>
                 <span className="tag">Helpdesk</span>
                 <span className="tag">Dashboard</span>
-                <span className="tag">Süreç Yönetimi</span>
-                <span className="tag">Dokümantasyon</span>
+                <span className="tag">{t.tagProcess}</span>
+                <span className="tag">{t.tagDocs}</span>
               </div>
             </div>
           </aside>

@@ -10,8 +10,8 @@ function ProjectDetailPage({ t, lang }) {
     return (
       <div className="container proj-detail">
         <section className="glass section stack-16">
-          <h1 className="display">Bulunamadı</h1>
-          <p className="muted">Bu proje mevcut değil.</p>
+          <h1 className="display">{t.notFoundTitle}</h1>
+          <p className="muted">{t.projectNotFound}</p>
           <Link className="btn" to="/projects">
             {t.backToProjects}
           </Link>

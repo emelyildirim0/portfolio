@@ -20,7 +20,7 @@ export function getProfile(t) {
       {
         title: t.focusEnterpriseTitle,
         desc: t.focusEnterpriseDesc,
-        tags: ["CRM", "Helpdesk", "Dashboard", "İş Kuralları"],
+        tags: ["CRM", "Helpdesk", "Dashboard", t.tagRules],
       },
       {
         title: t.focusWebTitle,

@@ -24,8 +24,8 @@ function BlogPostPage({ t, lang }) {
     return (
       <div className="container post">
         <section className="glass section stack-16">
-          <h1 className="display">Bulunamadı</h1>
-          <p className="muted">Bu yazı mevcut değil.</p>
+          <h1 className="display">{t.notFoundTitle}</h1>
+          <p className="muted">{t.postNotFound}</p>
           <Link className="btn" to="/blog">
             {t.backToPosts}
           </Link>

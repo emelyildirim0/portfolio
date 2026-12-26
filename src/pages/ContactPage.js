@@ -3,13 +3,11 @@ import { useMemo, useState } from "react";
 import emailjs from "@emailjs/browser";
 
 function ContactPage({ t }) {
-  const email = "info@emelyildirim.com";
+  const email = "emeelyildirimm@gmail.com";
   const linkedIn = "https://linkedin.com/in/emelyildirim";
   const github = "https://github.com/emelyildirim0";
-  const subject = encodeURIComponent("İş birliği / İletişim");
-  const body = encodeURIComponent(
-    "Merhaba Emel,\n\nKısaca kendimden ve ihtiyacım/konumdan bahsedeyim:\n- \n\nTeşekkürler."
-  );
+  const subject = encodeURIComponent(t.contactMailSubject);
+  const body = encodeURIComponent(t.contactMailBody);
 
   const env = useMemo(() => {
     const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
@@ -82,12 +80,9 @@ function ContactPage({ t }) {
                   className="btn"
                   href={`mailto:${email}?subject=${subject}&body=${body}`}
                 >
-                  mailto
+                  {t.contactAction}
                 </a>
               </div>
-              <p className="muted contact-foot">
-                {t.contactNote}
-              </p>
             </div>
 
             <div className="contact-col">
@@ -95,7 +90,7 @@ function ContactPage({ t }) {
                 <div className="contact-form-title">{t.contactFormTitle}</div>
                 {!env.enabled && (
                   <div className="muted contact-form-hint">
-                    {t.contactFormEnvHint}
+                    {t.contactFormUnavailable}
                   </div>
                 )}
               </div>

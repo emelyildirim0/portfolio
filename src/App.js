@@ -11,11 +11,30 @@ import ResumePage from "./pages/ResumePage";
 import en from "./lang/en";
 import tr from "./lang/tr";
 import "./css/App.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const LANG_KEY = "lang";
+
+function getInitialLang() {
+  try {
+    return localStorage.getItem(LANG_KEY) === "en" ? "en" : "tr";
+  } catch {
+    return "tr"; // storage can be blocked by the browser
+  }
+}
 
 function App() {
-  const [lang, setLang] = useState("tr");
+  const [lang, setLang] = useState(getInitialLang);
   const t = lang === "en" ? en : tr;
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch {
+      // the choice still applies until the page is reloaded
+    }
+  }, [lang]);
 
   return (
     <Routes>

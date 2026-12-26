@@ -79,8 +79,13 @@ const tr = {
     },
   ],
 
+  projectsLead:
+    "Kurumsal uygulama, süreç ve raporlama alanlarında yer aldığım çalışmalardan örnekler.",
+
   // blog
   blogTitle: "Yazılar",
+  blogLead:
+    "Oracle PL/SQL, kurumsal süreçler, veri tabanı ve web üzerine notlar.",
   readMore: "Devamını Oku",
   backToPosts: "Tüm yazılara dön",
   minutes: "dk",
@@ -94,10 +99,26 @@ const tr = {
   projectOutcome: "Sonuç / katkı",
   projectLearnings: "Öğrenimler",
 
+  // not found
+  notFoundTitle: "Bulunamadı",
+  postNotFound: "Bu yazı mevcut değil.",
+  projectNotFound: "Bu proje mevcut değil.",
+
+  // accessibility labels
+  ariaMenu: "Menüyü aç/kapat",
+  ariaLanguage: "Dil seçimi",
+  ariaProjectFilters: "Proje filtreleri",
+
   // about
   aboutTitle: "Hakkımda",
   aboutText:
     "Kurumsal yazılım projelerinde aktif rol alan, web/mobil/masaüstü geliştirme deneyimi bulunan Yazılım Mühendisiyim. Analizden canlıya, bakım ve dokümantasyona kadar uçtan uca sorumluluk almayı; veri tabanı odaklı düşünmeyi ve süreçleri operasyonel olarak iyileştirmeyi önemsiyorum.",
+  aboutText2:
+    "Özellikle kurumsal uygulamalarda; analiz, veri tabanı tasarımı, paket/prosedür geliştirme, raporlama ve kullanıcı eğitimi gibi süreçleri birlikte ele almayı seviyorum.",
+  aboutFocusLabel: "Odak",
+  tagProcess: "Süreç Yönetimi",
+  tagDocs: "Dokümantasyon",
+  tagRules: "İş Kuralları",
 
   // contact
   contactTitle: "İletişim",
@@ -106,11 +127,12 @@ const tr = {
   contactEmailLabel: "E-posta",
   contactLinksLabel: "Linkler",
   contactAction: "E-posta Gönder",
-  contactNote:
-    "Not: Form EmailJS ile çalışır. Anahtarlar `.env.local` dosyasında tutulduğu için repoda açıkta kalmaz.",
   contactFormTitle: "İletişim Formu",
-  contactFormEnvHint:
-    "EmailJS anahtarları tanımlı değil. Formu aktifleştirmek için `.env.local` oluştur.",
+  contactFormUnavailable:
+    "Form şu anda kullanılamıyor. Lütfen e-posta ile ulaşın.",
+  contactMailSubject: "İş birliği / İletişim",
+  contactMailBody:
+    "Merhaba Emel,\n\nKısaca kendimden ve ihtiyacım/konumdan bahsedeyim:\n- \n\nTeşekkürler.",
   formName: "Ad Soyad",
   formNamePh: "Adınız",
   formEmail: "E-posta",

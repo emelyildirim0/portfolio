@@ -11,7 +11,7 @@ function BlogIndexPage({ t, lang }) {
         <div className="section-head">
           <h1 className="display">{t.blogTitle}</h1>
           <p className="muted blog-lead">
-            Oracle PL/SQL, kurumsal süreçler, veri tabanı ve web üzerine notlar.
+            {t.blogLead}
           </p>
         </div>
 

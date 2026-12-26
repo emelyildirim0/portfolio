@@ -96,6 +96,69 @@ const postsEn = [
         type: "p",
         text: "In enterprise systems, PL/SQL is not just stored procedures — it’s integrity, performance, and long-term maintainability. Here’s a pragmatic design frame for Oracle 19c packages.",
       },
+      { type: "h2", text: "Goals" },
+      {
+        type: "ul",
+        items: [
+          "Keep package responsibilities small and clear",
+          "Keep business rules in one place",
+          "Standardize error handling",
+          "Preserve readability without ignoring performance",
+        ],
+      },
+      {
+        type: "p",
+        text: "Next, I’ll continue with a sample layering (api / svc / repo approach) and a logging strategy.",
+      },
+    ],
+  },
+  {
+    slug: "crm-helpdesk-process-design",
+    title: "CRM / Helpdesk Process Design: Notes from the Field",
+    summary:
+      "An end-to-end frame for request management, SLAs, status flows, and reporting needs.",
+    date: "2026-03-31",
+    tags: ["CRM", "Helpdesk", "Process", "Analysis"],
+    readingMins: 6,
+    body: [
+      {
+        type: "p",
+        text: "In CRM and Helpdesk modules, the critical part is not just building screens but modeling the process correctly. Status flows, responsibilities, notifications, and reporting should be considered together.",
+      },
+      { type: "h2", text: "Minimum Process Components" },
+      {
+        type: "ul",
+        items: [
+          "Intake / classification (category, priority, impact)",
+          "SLA and escalation rules",
+          "Assignment and ownership model",
+          "Audit trail and visibility",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "sql-performance-checklist",
+    title: "A Checklist for Performant SQL",
+    summary:
+      "The performance causes I run into most often in practice, and some quick wins.",
+    date: "2026-03-31",
+    tags: ["SQL", "Performance", "Oracle", "Database"],
+    readingMins: 5,
+    body: [
+      {
+        type: "p",
+        text: "Performance problems are often not “one big issue” but an accumulation of small mistakes. The list below helps you spot the quickest wins.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Filtering: selecting unnecessary columns, unnecessary JOINs",
+          "Index strategy: the right column, in the right order",
+          "N+1 and repeated query patterns",
+          "Statistics and the habit of reading execution plans",
+        ],
+      },
     ],
   },
 ];
@@ -105,7 +168,10 @@ export function getPosts(lang) {
 }
 
 export function getPostBySlug(lang, slug) {
-  const posts = getPosts(lang);
-  return posts.find((p) => p.slug === slug) || null;
+  // Both lists are in the same order, so a post stays open when the language changes.
+  const matches = (p) => p.slug === slug;
+  let index = postsTr.findIndex(matches);
+  if (index === -1) index = postsEn.findIndex(matches);
+  return getPosts(lang)[index] || null;
 }
 

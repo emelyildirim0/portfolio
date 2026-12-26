@@ -1,6 +1,6 @@
 import "../css/Footer.css";
 function Footer({ t }) {
-  const email = "info@emelyildirim.com";
+  const email = "emeelyildirimm@gmail.com";
   const linkedIn = "https://linkedin.com/in/emelyildirim";
   const github = "https://github.com/emelyildirim0";
   return (

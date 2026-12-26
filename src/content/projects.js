@@ -69,11 +69,59 @@ const projectsTr = [
   },
 ].map((p) => ({ ...p, slug: slugify(p.title) }));
 
-const projectsEn = projectsTr.map((p) => ({
-  ...p,
-  title: p.title,
-  slug: p.slug,
-}));
+// Same order as projectsTr. Slugs are shared, so links work in both languages.
+const translationsEn = [
+  {
+    title: "Engineering Operations Management System",
+    role: "Analysis, data model, PL/SQL, UI structure",
+    problem:
+      "Operations were tracked manually and in scattered places. Task assignment, visibility, and reporting were weak.",
+    solution:
+      "A web-based module with role-based operations, assignment/tracking flows, and reporting screens.",
+    decisions: [
+      "Centralizing business rules at the package level",
+      "A standard logging approach for audit and traceability",
+      "Simplifying user screens around the process steps",
+    ],
+    outcome:
+      "Work became easier to trace, the process more visible, and operations faster.",
+    learnings:
+      "A technically correct solution is not enough without understanding what enterprise users need.",
+  },
+  {
+    title: "CRM / Helpdesk Process Module",
+    role: "Process design, business rules, reporting",
+    problem:
+      "Requests came from different channels, SLAs were hard to track, and escalations were delayed.",
+    solution:
+      "Category/priority-based flows, SLA and escalation rules, and operational reports.",
+    decisions: [
+      "Clarifying status flows with a role/responsibility model",
+      "A report/KPI set that makes SLA breaches visible",
+    ],
+    outcome:
+      "SLA visibility improved, escalations were caught early, and user satisfaction increased.",
+    learnings:
+      "Process design (status flow) matters as much as code; reporting should be considered from the start.",
+  },
+  {
+    title: "Dashboard & Operational Reporting",
+    role: "KPI analysis, report design, SQL optimization",
+    problem:
+      "Decision makers had no single view; reports were scattered and arrived late.",
+    solution: "Dashboards and report sets that highlight KPIs and support drill-down.",
+    decisions: [
+      "Index/plan-focused improvements that reduce query cost",
+      "Clarifying KPI definitions together with the business unit",
+    ],
+    outcome:
+      "Reporting took less time, decisions were made faster, and processes became more measurable.",
+    learnings:
+      "Without clear KPIs, a dashboard is just a ‘nice screen’; definitions and ownership are essential.",
+  },
+];
+
+const projectsEn = projectsTr.map((p, i) => ({ ...p, ...translationsEn[i] }));
 
 export function getProjects(lang) {
   return lang === "tr" ? projectsTr : projectsEn;
@@ -84,13 +132,8 @@ export function getProjectBySlug(lang, slug) {
   return list.find((p) => p.slug === slug) || null;
 }
 
-export const projectCategories = [
-  "All",
-  "Internal Tools",
-  "Process",
-  "Database-Driven",
-  "Dashboard / Reporting",
-  "Web",
-  "Mobile",
-];
+// Only categories that have at least one project
+export function getProjectCategories(projects) {
+  return ["All", ...new Set(projects.map((p) => p.category))];
+}
 

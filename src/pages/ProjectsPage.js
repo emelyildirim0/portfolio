@@ -1,7 +1,7 @@
 import "../css/Projects2.css";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { getProjects, projectCategories } from "../content/projects";
+import { getProjects, getProjectCategories } from "../content/projects";
 
 function ProjectsPage({ t, lang }) {
   const [active, setActive] = useState("All");
@@ -17,12 +17,12 @@ function ProjectsPage({ t, lang }) {
         <div className="section-head">
           <h1 className="display">{t.sectionProjects}</h1>
           <p className="muted">
-            CV’ndeki deneyim başlıklarına göre düzenlenmiş örnek çalışma alanları.
+            {t.projectsLead}
           </p>
         </div>
 
-        <div className="filters" role="tablist" aria-label="Proje filtreleri">
-          {projectCategories.map((c) => (
+        <div className="filters" role="tablist" aria-label={t.ariaProjectFilters}>
+          {getProjectCategories(projects).map((c) => (
             <button
               key={c}
               type="button"
